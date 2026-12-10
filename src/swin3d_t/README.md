@@ -5,7 +5,7 @@
 ---
 
 ## 1. 檔案導覽與核心修正視覺化
-- [`model.py`](model.py)：基於 Video Swin Transformer *(Liu et al., CVPR 2022)*，內建 `DynamicPosShiftedWindowAttention3d`（修正 `torchvision` 非預設空間視窗下 `24,980 / 25,600 (97.6%)` 相對位置索引錯位，保留全數 185 個上游權重鍵）、嚴格 `[B, 3, 50, 240, 320]` FP32 防呆與隔離 CPU generator 分類頭初始化。
+- [`model.py`](model.py)：基於 Video Swin Transformer *(Liu et al., CVPR 2022)*，內建 `DynamicPosShiftedWindowAttention3d`（修正 `torchvision` 非預設空間視窗下 `24,980 / 25,600 (97.6%)` 相對位置索引錯位；原 400 類模型可嚴格載入 `185` 鍵，換頭後 `183` 個非頭張量逐值保留）、嚴格 `[B, 3, 50, 240, 320]` FP32 防呆與隔離 CPU generator 分類頭初始化。
 - [`train.py`](train.py)：獨立 FP32 確定性訓練入口（含 `--dry-run` 驗收）。
 
 ![Swin3D-T Dynamic Relative Position Index Fix](../../assets/figures/fig3_swin3d_dynamic_relpos_fix.png)
@@ -48,7 +48,7 @@
 | `224×224`＋`LS=0.05`（Exp 5A-2A） | 0.7804 | 74.56% | 0.6632 | 92.0 | 88.40% | 0.9515 | 0.0471 |
 | **原生 `240×320`＋`LS=0.05`（Exp 5C）** | **0.7124** | **77.63%** | **0.7181** | **104.0** | **91.01%** | **0.9635** | **0.0319** |
 
-- 單因子消融摘要（於 `120×160` 定位空間解析度瓶頸）：`Exp 9`（條件雙頭 CE `0.8796`）、`Exp 3A`（LS `0.8440`, ECE `0.0362`）、`Exp 3B`（Cosine/AdamW `0.8747/0.8850`）、`Exp 4`（Stage 4 `LSTA+TSCI` 條件 CE `0.2884` 但 4 類 CE `0.5688`）；於原生 `240×320` 測試 `Exp 5B`（2×2 空間殘差頭）與 `Exp 6A`（Gated Temporal Attention）皆未勝出，確認標準全域平均池化最穩。
+- 單因子消融摘要（於 `120×160` 基準 `s24`）：`Exp 9`（條件雙頭 CE `0.8796`）、`Exp 3A`（LS `0.8440`，降 ECE 至 `0.0362` 但 Brier 略升）、`Exp 3B`（Cosine Arm 1 第 10 輪 train CE `0.2434`，兩臂最低 val CE `0.8747/0.8850`）、`Exp 4`（Stage 4 `LSTA+TSCI` 條件 CE `0.2884` 但 4 類 CE `0.5688`）；兩個替代池化方案（`Exp 5B` 測 224 空間殘差、`Exp 6A` 測原生時間注意力，各僅測 `s24`）均未達晉級門檻，因此保留平均池化。另 224→原生之 `mp` 命中平均 `+12` 支，兩 seed 方向不同（`s24 112→92`、`s25 72→116`）。
 
 ---
 
