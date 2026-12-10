@@ -1,0 +1,24 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Model checkpoints, pretrained weights, datasets, and local outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.mp4
+*.avi
+*.mkv
+weights/
+checkpoints/
+data/
+outputs/
+*.jsonl
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
