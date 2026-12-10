@@ -1,12 +1,4 @@
-"""Read-only 50:50 heterogeneous probability fusion inference CLI (Swin3D-T + R(2+1)D-18).
-
-Pipeline:
-  1. Decode native 320x240 video -> deterministic uniform 50 frames -> Section 3.1 (Median3 + LAB CLAHE).
-  2. Normalize separately for Swin3D-T (ImageNet mean/std) and R(2+1)D-18 (K400 mean/std).
-  3. Compute 8-class logits with each frozen best checkpoint, apply softmax per model, then average 50:50:
-       p_het = 0.5 * softmax(z_swin) + 0.5 * softmax(z_r2plus1d)
-  4. Report 8-class prediction (argmax), derived binary Make/Miss, and Make probability sum.
-"""
+"""Read-only 50:50 heterogeneous probability fusion inference CLI (Swin3D-T + R(2+1)D-18)."""
 from __future__ import annotations
 
 import argparse
@@ -16,10 +8,10 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from .constants import CLASS_TO_BINARY, CLASSES, MAKE_INDICES
-from .preprocess import decode_video_native240x320, normalize_rgb_clip
-from .r2plus1d_18 import build_r2plus1d_18_eight_class
-from .swin3d_t import build_swin3d_t_eight_class
+from src.common.constants import CLASS_TO_BINARY, CLASSES, MAKE_INDICES
+from src.common.preprocess import decode_video_native240x320, normalize_rgb_clip
+from src.r2plus1d_18.model import build_r2plus1d_18_eight_class
+from src.swin3d_t.model import build_swin3d_t_eight_class
 
 
 def infer_single_video(

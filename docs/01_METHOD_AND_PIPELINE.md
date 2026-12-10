@@ -15,7 +15,7 @@
 
 ---
 
-## 2. 輸入前處理與增強管線（`src/preprocess.py`）
+## 2. 輸入前處理與增強管線（`src/common/preprocess.py`）
 1. **50 幀時間取樣（`Temporal50`）**：
    - 驗證／推論：確定性均勻取樣 $t_i = \lfloor i(N-1)/49 \rfloor$。
    - 訓練：端點保留分層抽樣（固定第 `0` 與 `N-1` 幀，中間 48 段各以 SHA-256 拒絕取樣抽 1 幀）。
@@ -33,19 +33,19 @@
 
 ## 3. 兩大 3D 模型核心工程改造
 
-### 3.1 `Swin3D-T` 動態 3D 相對位置索引修正（`src/swin3d_t.py`）
+### 3.1 `Swin3D-T` 動態 3D 相對位置索引修正（`src/swin3d_t/model.py`）
 - **上游問題**：`torchvision` 原生 `ShiftedWindowAttention3d` 在特徵圖小於預設視窗 `(8, 7, 7)` 時，直接取 `relative_position_index[:N, :N]` 前綴切片；當空間維度小於 `(7, 7)`（例如 `120×160` 之 Stage 3 `(8, 4, 5)`），內部步長 `(49, 7, 1)` 失效，導致 **`24,980 / 25,600`（97.6%）** 相對位置索引錯位。
 - **修正方案**：`DynamicPosShiftedWindowAttention3d` 依實際視窗 `(w_d, w_h, w_w)` 計算每個 token 在原 `(8, 7, 7)` 格點中的平坦座標 `t * 49 + h * 7 + w`，對原 `[392, 392]` 索引矩陣同步選取行列子矩陣：
   - 保留全部 185 個上游權重鍵（支援 `strict=True` 載入官方 K400 與訓練檢查點）。
   - 完整 `(8, 7, 7)` 視窗下輸出與梯度誤差均為 **`0.0`**。
 
-### 3.2 `R(2+1)D-18` 37 層 `BN3d` 統計量凍結策略（`src/r2plus1d_18.py`）
+### 3.2 `R(2+1)D-18` 37 層 `BN3d` 統計量凍結策略（`src/r2plus1d_18/model.py`）
 - **來源**：PyTorch 官方 `torchvision.models.video.r2plus1d_18`（Tran et al., CVPR 2018），離線載入鎖定 K400 400 類權重（`strict=True`）後更換為零 bias 的 `Linear(512, 8)`（`31,304,229` 參數）。
 - **為何凍結 BN 統計量？**：在原生 `240×320 × 50 幀` 嚴格 FP32 下，16 GiB GPU 僅能執行 `microbatch = 1`（梯度累積 16 模擬 `effective = 16`）。單片 microbatch 無法提供有效 batch 統計量，因此每次進入 `train()` 後均強制將全部 **37 層 `BatchNorm3d`** 切回 `eval()` 鎖住 K400 的 `running_mean / running_var / num_batches_tracked`，同時保留 affine `weight / bias` 可訓練。完訓後 `best_model` 與最終 `model` 共 111 個張量皆驗證逐位元不變。
 
 ---
 
-## 4. 評估口徑、誤差拆解與 50:50 融合（`src/evaluate_logits.py`, `src/fusion_infer.py`）
+## 4. 評估口徑、誤差拆解與 50:50 融合（`src/swin3d_plus_r2plus1d/`）
 - **訓練損失 vs. 選模指標**：僅訓練 backward 使用 Label Smoothing（$\varepsilon = 0.05$）；驗證與早停（`patience = 5`）一律使用**未平滑八類交叉熵**，同分取較早輪。
 - **8 類 CE 精確加法拆解**：
   $$\mathcal{L}_{8\text{c}} = \mathcal{L}_{4\text{type}} + \mathcal{L}_{\text{outcome}\mid\text{type}}$$
@@ -59,7 +59,7 @@
 
 ---
 
-## 5. 本精簡倉的訓練確定性修正（`src/train.py`）
-在原倉 `Exp 7A-s25` 唯讀複查中，發現共用 `gpu_readiness.configure()` 仍保留 `SEED=20261024` 且 `fork_rng(devices=[])` 使 CUDA RNG 記錄 `head_seed=20264025`（屬全域 RNG 契約偏差，未影響已報告分數）。本倉 `src/train.py` 已全面修正：
+## 5. 本精簡倉的訓練確定性修正（`src/common/trainer_utils.py`）
+在原倉 `Exp 7A-s25` 唯讀複查中，發現共用 `gpu_readiness.configure()` 仍保留 `SEED=20261024` 且 `fork_rng(devices=[])` 使 CUDA RNG 記錄 `head_seed=20264025`（屬全域 RNG 契約偏差，未影響已報告分數）。本倉各模型訓練入口（`src/swin3d_t/train.py`、`src/r2plus1d_18/train.py`）已全面修正：
 1. `configure_determinism(seed)` 明確以當次執行 `seed` 設定 Python、NumPy、Torch CPU 與 Torch CUDA RNG。
-2. `swin3d_t.py` 與 `r2plus1d_18.py` 改用獨立 CPU `torch.Generator(device="cpu").manual_seed(head_seed)` 初始化分類頭，**完全不更動全域 CPU／CUDA RNG 狀態**（可透過 `--dry-run` 直接驗證）。
+2. `src/swin3d_t/model.py` 與 `src/r2plus1d_18/model.py` 改用獨立 CPU `torch.Generator(device="cpu").manual_seed(head_seed)` 初始化分類頭，**完全不更動全域 CPU／CUDA RNG 狀態**（可透過 `--dry-run` 直接驗證）。

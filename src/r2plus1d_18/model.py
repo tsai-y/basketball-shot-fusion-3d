@@ -1,17 +1,4 @@
-"""Standalone R(2+1)D-18 8-class model with 37-layer BN3d running-stats freezing.
-
-Why BN3d running stats are frozen during training:
-  At native 240x320 x 50 frames in strict FP32 on a 16 GiB GPU, microbatch size is 1
-  (with gradient accumulation over 16 clips to reach effective batch 16). Updating BatchNorm3d
-  running statistics from single-clip microbatches destabilizes training. Therefore:
-    - All 37 BatchNorm3d layers keep frozen Kinetics-400 running_mean / running_var /
-      num_batches_tracked (enforced by calling `freeze_bn3d_running_stats(model)` after every
-      `model.train()`).
-    - All BN3d affine parameters (weight & bias), all 3D conv layers, and the 8-class linear
-      head remain trainable.
-    - Official torchvision `R2Plus1D_18_Weights.transforms()` (which center-crops to 112x112)
-      is NEVER called; native 240x320 frames are preserved via AdaptiveAvgPool3d.
-"""
+"""Standalone R(2+1)D-18 8-class model with 37-layer BN3d running-stats freezing."""
 from __future__ import annotations
 
 import hashlib
@@ -22,7 +9,7 @@ import torch
 from torch import Tensor, nn
 from torchvision.models.video import r2plus1d_18
 
-from .constants import CHANNELS, FRAMES, HEIGHT, NUM_CLASSES, R2PLUS1D_18_K400_SHA256, WIDTH
+from src.common.constants import CHANNELS, FRAMES, HEIGHT, NUM_CLASSES, R2PLUS1D_18_K400_SHA256, WIDTH
 
 EXPECTED_BN3D_COUNT = 37
 EXPECTED_TOTAL_PARAMS = 31_304_229
@@ -101,11 +88,6 @@ def build_r2plus1d_18_eight_class(
     strict_contract_shape: bool = True,
     verify_k400_sha: bool = True,
 ) -> tuple[R2Plus1D18EightClass, dict[str, Any]]:
-    """Build R(2+1)D-18 8-class model cleanly without mutating global CPU/CUDA RNG during head init.
-
-    Pass either `checkpoint_path` (trained Exp 7A checkpoint containing `best_model` or raw state_dict)
-    or `pretrained_k400_path` (official 400-class Kinetics-400 weights for fresh training).
-    """
     if checkpoint_path is not None and pretrained_k400_path is not None:
         raise ValueError("Provide either checkpoint_path or pretrained_k400_path, not both")
 
@@ -126,7 +108,6 @@ def build_r2plus1d_18_eight_class(
         raw_sd = torch.load(wpath, map_location="cpu", weights_only=True)
         model.backbone.load_state_dict(raw_sd, strict=True)
 
-    # Isolated CPU generator head initialization (fixes global CPU/CUDA RNG leakage from fork_rng)
     new_fc = nn.Linear(512, NUM_CLASSES)
     if head_seed is not None:
         gen = torch.Generator(device="cpu").manual_seed(int(head_seed))

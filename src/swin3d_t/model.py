@@ -1,18 +1,4 @@
-"""Standalone Swin3D-T 8-class model with dynamic 3D relative position index fix.
-
-Why this fix is needed:
-  Upstream torchvision swin3d_t slices `relative_position_index[:N, :N]` when a stage feature
-  map shrinks below the default (8, 7, 7) window. Whenever spatial dimensions shrink below (7, 7)
-  (e.g., Stage 3 at 120x160 -> (8, 4, 5)), inner strides break and 24,980 / 25,600 (97.6%)
-  relative position lookups point to the wrong relative coordinates.
-
-  `DynamicPosShiftedWindowAttention3d` selects the exact [N, N] submatrix from the original
-  [392, 392] `relative_position_index` buffer using the actual (t, h, w) coordinates inside the
-  (8, 7, 7) grid:
-    - Preserves all 185 upstream state_dict keys verbatim (loads official K400 & Exp 5C checkpoints
-      with strict=True).
-    - Output & gradient difference vs upstream at full (8, 7, 7) window is identically 0.0.
-"""
+"""Standalone Swin3D-T 8-class model with dynamic 3D relative position index fix."""
 from __future__ import annotations
 
 import hashlib
@@ -28,7 +14,7 @@ from torchvision.models.video.swin_transformer import (
     shifted_window_attention_3d,
 )
 
-from .constants import CHANNELS, FRAMES, HEIGHT, NUM_CLASSES, SWIN3D_T_K400_SHA256, WIDTH
+from src.common.constants import CHANNELS, FRAMES, HEIGHT, NUM_CLASSES, SWIN3D_T_K400_SHA256, WIDTH
 
 SWIN3D_T_PATCH_SIZE = (2, 4, 4)
 SWIN3D_T_EMBED_DIM = 96
@@ -162,11 +148,6 @@ def build_swin3d_t_eight_class(
     strict_contract_shape: bool = True,
     verify_k400_sha: bool = True,
 ) -> tuple[Swin3DTEightClass, dict[str, Any]]:
-    """Build Swin3D-T 8-class model cleanly without mutating global CPU/CUDA RNG during head init.
-
-    Pass either `checkpoint_path` (trained Exp 5C checkpoint containing `best_model` or raw state_dict)
-    or `pretrained_k400_path` (official 400-class Kinetics-400 weights for fresh training).
-    """
     if checkpoint_path is not None and pretrained_k400_path is not None:
         raise ValueError("Provide either checkpoint_path or pretrained_k400_path, not both")
 
@@ -177,7 +158,6 @@ def build_swin3d_t_eight_class(
         model.load_state_dict(sd, strict=True)
         return model, {"source": "trained_checkpoint", "checkpoint_path": str(checkpoint_path)}
 
-    # Fresh initialization from 400-class Kinetics-400 weights (or random if pretrained_k400_path is None)
     model = Swin3DTEightClass(num_classes=400, strict_contract_shape=strict_contract_shape)
     if pretrained_k400_path is not None:
         wpath = Path(pretrained_k400_path)
@@ -187,7 +167,6 @@ def build_swin3d_t_eight_class(
         raw_sd = torch.load(wpath, map_location="cpu", weights_only=True)
         model.load_state_dict(raw_sd, strict=True)
 
-    # Isolated CPU generator head initialization (does NOT mutate global CPU or CUDA RNG state)
     new_head = nn.Linear(768, NUM_CLASSES)
     if head_seed is not None:
         gen = torch.Generator(device="cpu").manual_seed(int(head_seed))
