@@ -32,7 +32,11 @@
 
 ---
 
-## 3. 雙種子互補「救回／弄錯」與逐場差異
+## 3. 雙種子互補「救回／弄錯」、逐場對比與真實救回案例
+
+![Exp 7A Dual-Seed Per-Game Validation CE](../../assets/figures/fig2_exp7a_dual_seed_per_game.png)
+
+![Real Validation 50:50 Fusion Rescue Case](../../assets/figures/fig4_single_clip_fusion_rescue.png)
 
 | 種子 | 比較 B（異質 − 雙 Swin） | B 裁定 | 融合相對 Swin 淨救回 | 融合相對 CNN 淨救回 | 融合相對雙 Swin 淨救回 | 逐場 CE 勝場 (/8) | 次要 LOGO-8 CE |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

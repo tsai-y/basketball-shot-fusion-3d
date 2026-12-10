@@ -68,6 +68,28 @@ python -m src.swin3d_plus_r2plus1d.evaluate \
 
 ---
 
+## 關鍵視覺結果（300 DPI，全數取自跨 8 場 Validation）
+
+### 1. Exp 7A 雙種子跨 8 場驗證 CE 對比
+![Exp 7A Dual-Seed Per-Game CE](assets/figures/fig2_exp7a_dual_seed_per_game.png)
+
+### 2. 真實驗證片段 50:50 融合救回實例（`v165`，真值 `mp1`）
+![Single Clip 50:50 Fusion Rescue](assets/figures/fig4_single_clip_fusion_rescue.png)
+
+---
+
+## 參考文獻（References）
+1. **Basketball-51**：S. R. Shakya, C. Zhang, and Z. Zhou, *"Basketball-51: A Video Dataset for Activity Recognition in the Basketball Game,"* *CS & IT*, vol. 11, no. 7, pp. 141–153, May 2021. doi: `10.5121/csit.2021.110712`.
+2. **ACA-Net**：Y. Zhang, F. Zhang, Y. Zhou, and X. Xu, *"ACA-Net: Adaptive Context-Aware Network for Basketball Action Recognition,"* *Frontiers in Neurorobotics*, vol. 18, 1471327, Sept. 2024. doi: `10.3389/fnbot.2024.1471327`.
+3. **Video Swin Transformer (`Swin3D-T`)**：Z. Liu, J. Ning, Y. Cao, Y. Wei, Z. Zhang, S. Lin, and H. Hu, *"Video Swin Transformer,"* in *Proc. IEEE/CVF CVPR*, 2022, pp. 3202–3211.
+4. **`R(2+1)D` (`R(2+1)D-18`)**：D. Tran, H. Wang, L. Torresani, J. Ray, Y. LeCun, and M. Paluri, *"A Closer Look at Spatiotemporal Convolutions for Action Recognition,"* in *Proc. IEEE/CVF CVPR*, 2018, pp. 6450–6459.
+5. **Kinetics-400**：W. Kay et al., *"The Kinetics Human Action Video Dataset,"* *arXiv:1705.06950*, 2017.
+6. **Label Smoothing**：C. Szegedy et al., *"Rethinking the Inception Architecture for Computer Vision,"* in *Proc. IEEE CVPR*, 2016, pp. 2818–2826.
+7. **CLAHE**：K. Zuiderveld, *"Contrast Limited Adaptive Histogram Equalization,"* in *Graphics Gems IV*, Academic Press, 1994, pp. 474–485.
+8. **YOLOv8 & ByteTrack**：G. Jocher et al., *Ultralytics YOLOv8*, 2023；Y. Zhang et al., *"ByteTrack: Multi-Object Tracking by Associating Every Detection Box,"* in *Proc. ECCV*, 2022, pp. 1–21.
+
+---
+
 ## 團隊資訊
 - **系所**：淡江大學人工智慧學系
 - **組員**：蔡勻凱、胡彥緯、謝文傑、羅錦陽

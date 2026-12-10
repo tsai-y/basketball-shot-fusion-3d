@@ -4,9 +4,11 @@
 
 ---
 
-## 1. 檔案導覽
-- [`model.py`](model.py)：內建 `DynamicPosShiftedWindowAttention3d`（修正 `torchvision` 非預設空間視窗下 97.6% 相對位置索引錯位，保留全數 185 個上游權重鍵）、嚴格 `[B, 3, 50, 240, 320]` FP32 防呆與隔離 CPU generator 分類頭初始化。
+## 1. 檔案導覽與核心修正視覺化
+- [`model.py`](model.py)：基於 Video Swin Transformer *(Liu et al., CVPR 2022)*，內建 `DynamicPosShiftedWindowAttention3d`（修正 `torchvision` 非預設空間視窗下 `24,980 / 25,600 (97.6%)` 相對位置索引錯位，保留全數 185 個上游權重鍵）、嚴格 `[B, 3, 50, 240, 320]` FP32 防呆與隔離 CPU generator 分類頭初始化。
 - [`train.py`](train.py)：獨立 FP32 確定性訓練入口（含 `--dry-run` 驗收）。
+
+![Swin3D-T Dynamic Relative Position Index Fix](../../assets/figures/fig3_swin3d_dynamic_relpos_fix.png)
 
 ---
 
@@ -38,6 +40,8 @@
 | **同質雙 Swin 50:50（`s24+s25`）** | — | **0.634025** | 0.4178 / 0.2162 | **79.38%** | **0.7390** | 108 | **92.05%** | **0.9712** | **0.0611** | **0.0188** |
 
 ### 3.2 三階解析度演進總表（雙種子描述性平均）
+![Exp 5C Three-Stage Resolution Upgrade](../../assets/figures/fig1_resolution_upgrade.png)
+
 | 階段（`Swin3D-T` ＋ Section 3.1） | 8 類 CE ↓ | 8 類 Acc ↑ | Macro-F1 ↑ | `mp` 區域 (/214) | 衍生二元 Acc ↑ | Make AUC ↑ | Make ECE ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `120×160`（舊冠軍） | 0.8064 | 71.07% | 0.5932 | 38.0 | 86.97% | 0.9468 | 0.0469 |
