@@ -1,18 +1,20 @@
-# Swin3D-T ＋ R(2+1)D-18 異質 50:50 機率融合系統（Exp 7A 定案候選系統）
+# Swin3D-T ＋ R(2+1)D-18 異質 50:50 機率融合系統（候選系統）
 
-本資料夾包含 **3D Transformer（[`src/swin3d_t`](../swin3d_t/)）× 3D CNN（[`src/r2plus1d_18`](../r2plus1d_18/)）等權 50:50 異質融合系統** 的推論腳本、唯讀評估腳本、雙種子四列表與 Codex 複查定案結論。
+本資料夾包含 **3D Transformer（[`src/swin3d_t`](../swin3d_t/)）× 3D CNN（[`src/r2plus1d_18`](../r2plus1d_18/)）等權 50:50 異質融合系統**（原研究倉編號 `Exp 7A`）的推論腳本、唯讀評估腳本、雙種子四列表與複查結論。所有影像尺寸皆採 **高 × 寬（Height × Width）** 表示。
 
 ---
 
 ## 1. 檔案導覽與融合規則
-- [`infer.py`](infer.py)：單支 `320×240` 影片推論 CLI；同一組 Section 3.1 預處理影格分別正規化送入兩模型，先各自計算 `softmax`，再等權平均：
+- [`infer.py`](infer.py)：單支原生 `240×320`（高 × 寬）影片推論 CLI；同一組經原尺寸中位數濾波與局部對比增強處理的影格分別依各模型統計量正規化送入兩模型，先各自計算 `softmax`，再等權平均：
   $$\mathbf{p}_{\text{het}} = 0.5\,\operatorname{softmax}(\mathbf{z}_{\text{Swin}}) + 0.5\,\operatorname{softmax}(\mathbf{z}_{\text{R(2+1)D}})$$
 - [`evaluate.py`](evaluate.py)：唯讀載入對齊的 1,547 支 validation logits JSONL，獨立重算四列表、校準指標、救回／弄錯支數與 A／B 門檻判定。
 - **固定門檻（比較 B，自 s24 起預先登錄）**：未四捨五入候選須同時滿足 **8 類 Val CE `< 0.634025`** 且 **Macro-F1 `≥ 0.7390`**（對照同質雙 Swin 完整值 `0.6340251957 / 0.7390067492`）。
 
 ---
 
-## 2. 雙種子完整四列表成績（跨 8 場 Validation，`N = 1,547`）
+## 2. 雙種子完整四列表成績（固定 8 個來源群組 Validation，`N = 1,547`）
+
+> *註：表內數值來自原研究倉封存之歷史 logits 重算（推論入口誤差 `0.00e+00`）；這 8 組來源群組已反覆用於開發與選模（`test_run = false`），對新場次之泛化仍待獨立評估。*
 
 ### 2.1 `seed = 20261024`
 | 模型列 | 8 類 CE ↓ | 4 類 / 條件 CE ↓ | 8 類 Acc ↑ | Macro-F1 ↑ | `mp` 區 (/214) | `mp→2p / 2p→mp` | BinAcc ↑ | Make AUC ↑ | Brier ↓ | ECE ↓ |
@@ -50,11 +52,11 @@
 
 ## 4. 快速指令
 ```bash
-# 單支影片 50:50 異質融合推論（與原倉封存 logits 誤差 0.00e+00）
+# 單支影片 50:50 異質融合推論（載入原倉封存權重，與封存 logits 誤差 0.00e+00）
 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m src.swin3d_plus_r2plus1d.infer \
-  --video /path/to/shot_clip_320x240.mp4 \
-  --swin-ckpt /path/to/exp5c_swin3d_t_best.pt \
-  --cnn-ckpt /path/to/exp7a_r2plus1d_18_best.pt
+  --video /path/to/shot_clip_240x320.mp4 \
+  --swin-ckpt /path/to/swin3d_t_best.pt \
+  --cnn-ckpt /path/to/r2plus1d_18_best.pt
 
 # 唯讀重算四列表、校準指標與 A/B 門檻（僅需 CPU）
 python -m src.swin3d_plus_r2plus1d.evaluate \
