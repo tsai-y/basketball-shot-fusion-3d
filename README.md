@@ -1,7 +1,7 @@
 # Basketball Shot Recognition via 3D Transformer × 3D CNN Heterogeneous Fusion (`basketball-shot-fusion-3d`)
 
 淡江大學人工智慧學系 畢業專題實驗（一）候選系統精簡倉。  
-本倉採**「依模型分資料夾」**設計：每個模型與融合系統皆有獨立資料夾，內部直接收錄**解耦程式碼＋完整訓練超參數＋歷史實驗成績 `README.md`**，方便組員與委員瀏覽。
+本倉採 **「依模型分資料夾」** 設計：每個模型與融合系統皆有獨立資料夾，內部直接收錄 **解耦程式碼＋完整訓練超參數＋歷史實驗成績 `README.md`**，方便組員與委員瀏覽。
 
 > **完整實驗室稽核紀錄**：原研究倉 [`tsai-y/basketball`](https://github.com/tsai-y/basketball)（分支 `research/video-action-baseline`，定稿 commit `b8964c7`）完整封存歷次單因子消融、256 受保護稽核檔與完整歷程。  
 > **影像尺寸標示規範**：本倉所有影像尺寸一律採 **高 × 寬（Height × Width）**，原片尺寸為 `240×320`。
