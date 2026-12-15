@@ -25,7 +25,7 @@
 | **[`src/r2plus1d_18/`](src/r2plus1d_18/)** | **模型二：時空分解 3D CNN（`R(2+1)D-18`）**<br>原生 `240×320`＋固定 37 層預訓練 BN 統計量 | `model.py`、`train.py` | [`src/r2plus1d_18/README.md`](src/r2plus1d_18/README.md)<br>（31.30M 參數、111 張量凍結核驗、`s24/s25` 單模與 RNG 修正） |
 | **[`src/swin3d_plus_r2plus1d/`](src/swin3d_plus_r2plus1d/)** | **候選系統：異質 50:50 機率融合**<br>`Swin3D-T` × `R(2+1)D-18` 跨架構系統比較 | `infer.py`、`evaluate.py` | [`src/swin3d_plus_r2plus1d/README.md`](src/swin3d_plus_r2plus1d/README.md)<br>（雙種子四列表、8 組來源差值、救回/弄錯分析與複查結論） |
 | **[`src/common/`](src/common/)** | **共用管線核心**<br>原尺寸前處理、50 幀抽樣、空間增強、指標與訓練引擎 | `constants.py`、`preprocess.py`、`metrics.py`、`trainer_utils.py` | 全架構共用、零重複程式碼 |
-| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、Q&A 手卡與 PPT** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_23SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_23SLIDES_ZH.md)、[`PRESENTATION_CONTENT_23SLIDES_EN.md`](docs/PRESENTATION_CONTENT_23SLIDES_EN.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_23Slides_v3_6.pptx`](docs/Capstone_I_Oral_Defense_23Slides_v3_6.pptx) |
+| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、Q&A 手卡與 PPT** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_23SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_23SLIDES_ZH.md)、[`PRESENTATION_CONTENT_23SLIDES_EN.md`](docs/PRESENTATION_CONTENT_23SLIDES_EN.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_23Slides_v3_9.pptx`](docs/Capstone_I_Oral_Defense_23Slides_v3_9.pptx) |
 
 ---
 
