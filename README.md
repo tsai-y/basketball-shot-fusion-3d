@@ -13,7 +13,7 @@
 ![System Architecture](assets/system_architecture.svg)
 
 - **專題（一）已完成驗證（左框實線）**：`原生 240×320（高 × 寬）50 幀影片` → `原尺寸中位數濾波與局部對比增強（3×3 Median + LAB L CLAHE）` → **`Swin3D-T` × `R(2+1)D-18`（50:50 Softmax 機率平均）** → `輸出 8 類投籃預測與衍生進球機率，並評估其校準程度`。
-- **專題（二）規劃（右框虛線）**：評估全畫面搭配籃框關鍵區域定位（定位不確定時保留全畫面）、檢討進球機率校準（ECE）、凍結後以未參與開發之新場次進行獨立評估（如沿用既有 `test` 將揭露歷史紀錄），以及建置教學回看介面（UI）。
+- **專題（二）規劃（右框虛線）**：先核對雙架構全域亂數並保留新場次供最終獨立評估（如沿用既有 `test` 將揭露歷史紀錄）；分三階段測試全畫面搭配出手者／籃框／場線區域遮罩定位（定位不確定時回退全畫面）、檢討進球機率校準並建置回看介面（選配人工查核之視覺語言摘要），以及在取得教練回饋前提下比較情境式排序與固定排序。
 
 ---
 
@@ -25,7 +25,7 @@
 | **[`src/r2plus1d_18/`](src/r2plus1d_18/)** | **模型二：時空分解 3D CNN（`R(2+1)D-18`）**<br>原生 `240×320`＋固定 37 層預訓練 BN 統計量 | `model.py`、`train.py` | [`src/r2plus1d_18/README.md`](src/r2plus1d_18/README.md)<br>（31.30M 參數、111 張量凍結核驗、`s24/s25` 單模與 RNG 修正） |
 | **[`src/swin3d_plus_r2plus1d/`](src/swin3d_plus_r2plus1d/)** | **候選系統：異質 50:50 機率融合**<br>`Swin3D-T` × `R(2+1)D-18` 跨架構系統比較 | `infer.py`、`evaluate.py` | [`src/swin3d_plus_r2plus1d/README.md`](src/swin3d_plus_r2plus1d/README.md)<br>（雙種子四列表、8 組來源差值、救回/弄錯分析與複查結論） |
 | **[`src/common/`](src/common/)** | **共用管線核心**<br>原尺寸前處理、50 幀抽樣、空間增強、指標與訓練引擎 | `constants.py`、`preprocess.py`、`metrics.py`、`trainer_utils.py` | 全架構共用、零重複程式碼 |
-| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、Q&A 手卡與 PPT** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_23SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_23SLIDES_ZH.md)、[`PRESENTATION_CONTENT_23SLIDES_EN.md`](docs/PRESENTATION_CONTENT_23SLIDES_EN.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_23Slides_v3_9.pptx`](docs/Capstone_I_Oral_Defense_23Slides_v3_9.pptx)、[`Capstone_I_Oral_Defense_23Slides_v3_9.pdf`](docs/Capstone_I_Oral_Defense_23Slides_v3_9.pdf) |
+| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、Q&A 手卡與 PPT** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_25SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_25SLIDES_ZH.md)、[`PRESENTATION_CONTENT_25SLIDES_EN.md`](docs/PRESENTATION_CONTENT_25SLIDES_EN.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_25Slides_v4_1.pptx`](docs/Capstone_I_Oral_Defense_25Slides_v4_1.pptx)、[`Capstone_I_Oral_Defense_25Slides_v4_1.pdf`](docs/Capstone_I_Oral_Defense_25Slides_v4_1.pdf) |
 
 ---
 
@@ -91,6 +91,7 @@ python -m src.swin3d_plus_r2plus1d.evaluate \
 7. **CLAHE**：K. Zuiderveld, *"Contrast Limited Adaptive Histogram Equalization,"* in *Graphics Gems IV*, P. S. Heckbert, Ed. Academic Press, 1994, pp. 474–485.
 8. **Ultralytics YOLOv8**：G. Jocher, A. Chaurasia, and J. Qiu, *Ultralytics YOLOv8*, 2023. [Online]. Available: https://github.com/ultralytics/ultralytics
 9. **ByteTrack**：Y. Zhang, P. Sun, Y. Jiang, D. Yu, F. Weng, Z. Yuan, P. Luo, W. Liu, and X. Wang, *"ByteTrack: Multi-Object Tracking by Associating Every Detection Box,"* in *Proc. European Conf. Computer Vision (ECCV)*, 2022, pp. 1–21.
+10. **C3D**：D. Tran, L. Bourdev, R. Fergus, L. Torresani, and M. Paluri, *"Learning Spatiotemporal Features with 3D Convolutional Networks,"* in *Proc. IEEE Int. Conf. Computer Vision (ICCV)*, 2015, pp. 4489–4497.
 
 ---
 
