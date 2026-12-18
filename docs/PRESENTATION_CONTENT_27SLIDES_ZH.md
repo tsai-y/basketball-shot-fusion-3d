@@ -1,11 +1,11 @@
-# 專題（一）口試簡報｜27 頁 4 人分段接力中文上台逐字講稿與答辯備忘（同步對齊 `v4.5` 英文簡報與單片系統雛形）
+# 專題（一）口試簡報｜27 頁 4 人分段接力中文上台逐字講稿與答辯備忘（同步對齊 `v4.6` 英文簡報與單片系統雛形）
 
-- **同步對應英文簡報檔**：[`Capstone_I_Oral_Defense_27Slides_v4_5.pptx`](Capstone_I_Oral_Defense_27Slides_v4_5.pptx)（投影片維持全英文、上台中文口頭報告，涵蓋系上全部 10 項評分指標，並於 P22 嵌入 `Demo App v1.1.1` 真實原生 `1920×1080` 即時推論截圖）
+- **同步對應英文簡報檔**：[`Capstone_I_Oral_Defense_27Slides_v4_6.pptx`](Capstone_I_Oral_Defense_27Slides_v4_6.pptx)（投影片維持全英文、上台中文口頭報告，涵蓋系上全部 10 項評分指標，並於 P6 補齊 50 組來源分布、P10 強化 Swin 縮小視窗索引修正、P22 區分完整即時推論系統與六支影片離線展示版）
 - **簡報結構**：**P1–P27** 為 27 頁正式主簡報（含 `P22 單片系統雛形實測截圖`、`P23 2027 研究時程`、`P24 團隊分工`、`P25 單片雛形總結與五月驗收判準`）；**B1–B6（第 28–33 頁）** 為置於 P27 之後的 6 頁 Q&A 備用頁（放映至 P27 停住，Q&A 按 `28`–`33` ＋ `Enter` 秒跳）。
 - **現場實機展示備案（僅 Q&A 視需求開啟，不占 10 分鐘主講）**：
   - **學校電腦隨插即用（推薦）**：[`portable_demo_v1/Basketball_Demo_Offline_v1_0.html`](portable_demo_v1/Basketball_Demo_Offline_v1_0.html)（單檔 `4.84 MB`、免網路／免 Python／免 GPU，雙擊即播 6 支封存驗證片與雙模型切換，詳見文末 60 秒操作備案）。
   - **本機完整即時推論版（RTX 5070 Ti）**：`Demo App v1.1.1`（`http://127.0.0.1:8765/`，支援 1,547 支驗證片白名單離線／即時 FP32 雙模型推論）。
-- **中文主講實測音節控時（P1–P27）**：共 **1619 個中文字**（含英文術語與數字共約 **1762 音節**），以口試穩健語速（約 225 音節／分鐘，含換頁停頓）實估 **8 分 23 秒**；加上 3 次組員交接換手（約 12 秒），全場總長約 **8 分 35 秒**，穩穩落在 10 分鐘口試上限內。
+- **中文主講實測音節控時（P1–P27）**：共 **1634 個中文字**（含英文術語與數字共約 **1800 音節**），以口試穩健語速（約 225 音節／分鐘，含換頁停頓）實估 **8 分 32 秒**；加上 3 次組員交接換手（約 12 秒），全場總長約 **8 分 44 秒**，穩穩落在 10 分鐘口試上限內。
 - **Q&A 同組協作與防呆原則**：
   - 各模組問題先由該棒主責人答第一層；委員深問跨模組底層程式、統計或種子檢核時，由 **第 2 棒（蔡勻凱，系統整合統籌）** 自然補充並跳 `B1 / B2`。
   - **`P21` 單人盲評交棒**：第 4 棒上台時直接點明「由第二棒配合解析度實驗執行 24 支單人盲評」，Q&A 若追問細部看片混淆，第 4 棒大方交由蔡勻凱說明即可。
@@ -18,14 +18,14 @@
 
 | 棒次（組員姓名） | 負責頁碼 | 段落核心任務 | 中文字數／預估時間 | 主責 Q&A 與備用頁 |
 | :--- | :---: | :--- | :---: | :--- |
-| **第 1 棒（謝文傑／Wen-Chieh Hsieh）** | **P1–P6** | 動機、兩學期藍圖（含單片雛形）、八類任務、前人研究比較與來源分組切分 | 399 字／**2 分 03 秒** | P2/P6（範圍與切分）、B6（研究貢獻） |
-| **第 2 棒（蔡勻凱／Yun-Kai Tsai）** | **P7–P12** | 雙分支對齊管線、原尺寸濾波、八類準則、Swin 視窗索引修正、注意力拆解與原生尺寸 | 359 字／**1 分 55 秒** | B2（動態索引修正）、B4（尺寸與平滑 s24）、P21 單人盲評與跨棒技術救場 |
+| **第 1 棒（謝文傑／Wen-Chieh Hsieh）** | **P1–P6** | 動機、兩學期藍圖（含單片雛形）、八類任務、前人研究比較與來源分組切分 | 405 字／**2 分 06 秒** | P2/P6（範圍與切分）、B6（研究貢獻） |
+| **第 2 棒（蔡勻凱／Yun-Kai Tsai）** | **P7–P12** | 雙分支對齊管線、原尺寸濾波、八類準則、Swin 視窗索引修正、注意力拆解與原生尺寸 | 361 字／**1 分 59 秒** | B2（動態索引修正）、B4（尺寸與平滑 s24）、P21 單人盲評與跨棒技術救場 |
 | **第 3 棒（羅錦陽／Chin-Yang Lo）** | **P13–P18** | 跨架構互補、八類主結果、進球與校準指標（P15–P16）、`v113` 穩健性與中距離誤差 | 350 字／**1 分 51 秒** | B1（八系統總表）、B2（雙架構種子與 BN）、B3（雙錯救回實例） |
-| **第 4 棒（胡彥緯／Yen-Wei Hu）** | **P19–P27** | 定位裁切稽核、光聖參訪落地、單片系統雛形實測、2027 片庫計畫、團隊分工、結論與致謝 | 511 字／**2 分 34 秒** | B5（訓練集稽核分母）、B6（四類未進球檢索）、P22–P25（單檔離線 Demo 與計時實驗） |
+| **第 4 棒（胡彥緯／Yen-Wei Hu）** | **P19–P27** | 定位裁切稽核、光聖參訪落地、單片系統雛形實測、2027 片庫計畫、團隊分工、結論與致謝 | 518 字／**2 分 36 秒** | B5（訓練集稽核分母）、B6（四類未進球檢索）、P22–P25（單檔離線 Demo 與計時實驗） |
 
 ---
 
-# 第 1 棒（謝文傑｜P1–P6）｜動機、兩學期藍圖、八類任務、前人研究比較與來源分組切分（共 399 中文字／約 2 分 03 秒）
+# 第 1 棒（謝文傑｜P1–P6）｜動機、兩學期藍圖、八類任務、前人研究比較與來源分組切分（共 405 中文字／約 2 分 06 秒）
 
 ## P1｜從籃球轉播辨識投籃類型與進球結果
 *講者 1｜章節：封面｜預估 18 秒（66 中文字）*
@@ -151,22 +151,21 @@
 ---
 
 ## P6｜評估切分：訓練與驗證使用互不重疊的來源群組
-*講者 1｜章節：EVALUATION｜預估 19 秒（68 中文字）*
+*講者 1｜章節：EVALUATION｜預估 23 秒（74 中文字）*
 
-**上台中文逐字講稿**　`[指左右 35 組與 8 組圓點，講完交棒給第 2 棒]`
-> 同一轉播共享球衣與場線，我們按來源分組並排除 34 支重複與衝突片。這八組驗證集已反覆選模，且專案早期接觸過既有測試集，獨立評估需要新比賽。以下交給第二棒。
+**上台中文逐字講稿**　`[指左右 35 組與 8 組圓點及左下角 50 組分組說明，講完交棒給第 2 棒]`
+> 同一轉播共享球衣與場線，我們將 50 組來源切為 35 組訓練、8 組驗證，其餘 7 組屬早期接觸過的歷史測試集，另排除 34 支重複與衝突片。這八組已反覆選模，獨立評估需要新比賽。以下交給第二棒。
 
 **英文投影片畫面對照（Slide Content）**
 - Each dot represents one source group
 - Why group clips?
 - Clips from one broadcast share court markings, uniforms and camera angles.
 - What the scores mean
-- 35 training groups
-- 8 validation groups
-- We repeatedly selected models on these eight groups. Our project used the test set earlier. Independent evaluation requires new games.
-- 7,192 clips
-- 1,547 clips
+- 35 training groups / 7,192 clips
+- 8 validation groups / 1,547 clips
+- The remaining 7 groups (1,538 clips) belong to the historical test split (50 groups, 10,277 clips total).
 - We removed 24 duplicate copies and excluded 10 clips with conflicting labels.
+- We repeatedly selected models on these eight groups. Our project used the test set earlier. Independent evaluation requires new games.
 
 **中文答辯備忘（被追問時補充）**
 - 原始 10,311 支影片中，移除 24 份同標籤重複副本，另隔離 5 對標籤衝突片。v160 和 v166 含相同檔案，51 個代碼合併為 50 個來源組，未逐一核對正式賽程。
@@ -176,7 +175,7 @@
 
 ---
 
-# 第 2 棒（蔡勻凱｜P7–P12）｜雙分支對齊管線、原尺寸濾波、八類準則、Swin 視窗索引修正、注意力拆解與原生尺寸（共 359 中文字／約 1 分 56 秒）
+# 第 2 棒（蔡勻凱｜P7–P12）｜雙分支對齊管線、原尺寸濾波、八類準則、Swin 視窗索引修正、注意力拆解與原生尺寸（共 361 中文字／約 1 分 59 秒）
 
 ## P7｜系統方法：如何為同一支影片合併兩個模型的預測
 *講者 2｜章節：METHOD｜預估 21 秒（72 中文字）*
@@ -254,15 +253,15 @@
 ---
 
 ## P10｜前處理與索引修正：濾波後 Swin 準確率上升、ACA 重建下降
-*講者 2｜章節：PREPROCESSING｜預估 22 秒（62 中文字）*
+*講者 2｜章節：PREPROCESSING｜預估 26 秒（64 中文字）*
 
-**上台中文逐字講稿**　`[指表格 Swin 兩列與底部索引修正註記]`
-> 在 120 乘 160 下，我先依實際座標修正了 Swin3D 縮小視窗的相對位置索引，原片與濾波兩組沿用同一修正。結果濾波使 ACA 重建微降，Swin 兩次平均提升 2.65 個百分點，因此保留濾波。
+**上台中文逐字講稿**　`[指表格 Swin 兩列與底部縮小視窗索引修正說明]`
+> 在 120 乘 160 下，Swin3D 末階段視窗從 8×7×7 縮為 8×4×5；我先依三維座標修正 24,980 個錯位索引並驗證全部 25,600 筆，再以同修正比較原片與濾波。結果濾波讓 ACA 重建微降，Swin 平均升 2.65 個百分點，故保留濾波。
 
 **英文投影片畫面對照（Slide Content）**
 - Eight-class validation at 120 × 160 pixels. Compare raw and filtered inputs within each model.
 - After filtering, Swin gained 2.65 percentage points and ACA lost 1.16 points.
-- We corrected Swin’s position indices for smaller windows and checked them against the actual coordinates. Both input conditions used the same fix (B2).
+- At 120 × 160, Swin’s final window shrinks from 8 × 7 × 7 to 8 × 4 × 5. We identified and corrected 24,980 mismatches among 25,600 relative position indices, verified all entries against 3D coordinates, and applied the same fix to both inputs (B2).
 
 | Model | Input | CE ↓ | Accuracy ↑ | Macro-F1 ↑ |
 | --- | --- | --- | --- | --- |
@@ -500,7 +499,7 @@
 
 ---
 
-# 第 4 棒（胡彥緯｜P19–P27）｜定位裁切稽核、光聖參訪落地、單片系統雛形實測、2027 片庫計畫、團隊分工、結論與致謝（共 511 中文字／約 2 分 34 秒）
+# 第 4 棒（胡彥緯｜P19–P27）｜定位裁切稽核、光聖參訪落地、單片系統雛形實測、2027 片庫計畫、團隊分工、結論與致謝（共 518 中文字／約 2 分 36 秒）
 
 ## P19｜定位稽核：出手者裁切經常切掉整個籃框標註框
 *講者 4｜章節：LOCALIZATION｜預估 17 秒（54 中文字）*
@@ -576,15 +575,15 @@
 
 ---
 
-## P22｜系統雛形：單片辨識與回播原型實測畫面（`Demo App v1.1.1`）
-*講者 4｜章節：SYSTEM PROTOTYPE｜預估 22 秒（68 中文字）*
+## P22｜系統雛形：單片辨識與回播原型實測畫面（`Demo App v1.1.1` 與免安裝離線展示版）
+*講者 4｜章節：SYSTEM PROTOTYPE｜預估 24 秒（75 中文字）*
 
 **上台中文逐字講稿**　`[指左側真實系統操作截圖，再依序點右側三個數據]`
-> 系統雛形實測畫面如左：這支案例兩單模都判錯，融合後將正確的中距離進球排第一（32.4%）、進球機率合計 64.0%，16 支平均每片 0.45 秒；下學期加片庫篩選，檢驗找五支三分未進能否更快。
+> 完整系統支援 1,547 支驗證片即時推論，現場則備有六支影片的免安裝離線展示版。如左案例兩單模都錯，融合將正確的中距離進球排第一（32.4%）、進球合計 64.0%，16 支平均每片 0.45 秒；專題二將加上片庫篩選。
 
 **英文投影片畫面對照（Slide Content）**
 - The prototype recognized a made mid-range shot
-- Case 02 shows live inference on one of 1,547 pre-cut validation clips. Offline mode displays saved predictions.
+- The original system supports live inference (1,547 clips); our portable demo replays saved predictions for six selected clips.
 - Left: Real native `1920×1080` screenshot of `Demo App v1.1.1` (`CLIP-0340 / Case 02`, `LIVE INFERENCE`, `Fusion 50:50`, `mp1 32.4%`, `P(Make) 64.0%`, `0.379 s (live)` on RTX 5070 Ti, `SHA verified · Init load: 1.97 s`, `Match (Correct)`, full 8-class probability bars).
 - **32.4%** — A made mid-range shot ranked first among eight labels.
 - **64.0%** — Sum of the probabilities for the four made-shot classes.
