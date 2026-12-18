@@ -23,9 +23,9 @@
 | :--- | :--- | :--- | :--- |
 | **[`src/swin3d_t/`](src/swin3d_t/)** | **模型一：3D Transformer（`Swin3D-T`）**<br>原生 `240×320`＋動態 3D 相對位置索引修正 | `model.py`、`train.py` | [`src/swin3d_t/README.md`](src/swin3d_t/README.md)<br>（27.86M 參數、輸入規格演進、`s24/s25` 與雙 Swin 基準） |
 | **[`src/r2plus1d_18/`](src/r2plus1d_18/)** | **模型二：時空分解 3D CNN（`R(2+1)D-18`）**<br>原生 `240×320`＋固定 37 層預訓練 BN 統計量 | `model.py`、`train.py` | [`src/r2plus1d_18/README.md`](src/r2plus1d_18/README.md)<br>（31.30M 參數、111 張量凍結核驗、`s24/s25` 單模與 RNG 修正） |
-| **[`src/swin3d_plus_r2plus1d/`](src/swin3d_plus_r2plus1d/)** | **候選系統：異質 50:50 機率融合**<br>`Swin3D-T` × `R(2+1)D-18` 跨架構系統比較 | `infer.py`、`evaluate.py` | [`src/swin3d_plus_r2plus1d/README.md`](src/swin3d_plus_r2plus1d/README.md)<br>（雙種子四列表、8 組來源差值、救回/弄錯分析與複查結論） |
+| **[`src/swin3d_plus_r2plus1d/`](src/swin3d_plus_r2plus1d/)** | **候選系統：異質 50:50 機率融合與單片系統雛形**<br>`Swin3D-T` × `R(2+1)D-18` 跨架構系統比較與本機展示伺服器 | `infer.py`、`evaluate.py`、`demo_app.py` | [`src/swin3d_plus_r2plus1d/README.md`](src/swin3d_plus_r2plus1d/README.md)<br>（雙種子四列表、8 組來源差值、救回/弄錯分析與單片展示介面） |
 | **[`src/common/`](src/common/)** | **共用管線核心**<br>原尺寸前處理、50 幀抽樣、空間增強、指標與訓練引擎 | `constants.py`、`preprocess.py`、`metrics.py`、`trainer_utils.py` | 全架構共用、零重複程式碼 |
-| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、Q&A 手卡與 PPT** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_25SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_25SLIDES_ZH.md)、[`PRESENTATION_CONTENT_25SLIDES_EN.md`](docs/PRESENTATION_CONTENT_25SLIDES_EN.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_25Slides_v4_1.pptx`](docs/Capstone_I_Oral_Defense_25Slides_v4_1.pptx)、[`Capstone_I_Oral_Defense_25Slides_v4_1.pdf`](docs/Capstone_I_Oral_Defense_25Slides_v4_1.pdf) |
+| **[`docs/`](docs/)** | **方法論、誤差稽核、簡報、4 人中文講稿與 Q&A 手卡** | — | [`01_METHOD_AND_PIPELINE.md`](docs/01_METHOD_AND_PIPELINE.md)、[`02_ERROR_AND_INSTANCE.md`](docs/02_ERROR_AND_INSTANCE.md)、[`PRESENTATION_CONTENT_27SLIDES_ZH.md`](docs/PRESENTATION_CONTENT_27SLIDES_ZH.md)、[`QA_SPEAKER_CHEATSHEET.md`](docs/QA_SPEAKER_CHEATSHEET.md)、[`Capstone_I_Oral_Defense_27Slides_v4_5.pptx`](docs/Capstone_I_Oral_Defense_27Slides_v4_5.pptx)、[`Capstone_I_Oral_Defense_27Slides_v4_5.pdf`](docs/Capstone_I_Oral_Defense_27Slides_v4_5.pdf) |
 
 ---
 
@@ -79,6 +79,13 @@ python -m src.swin3d_plus_r2plus1d.evaluate \
 ### 2. 事後選取之 `s24` 驗證片段 50:50 融合救回實例（`v165`，真值 `mp1`）
 ![Single Clip 50:50 Fusion Rescue](assets/figures/fig4_single_clip_fusion_rescue.png)
 
+### 3. 專題（一）單片辨識與回播系統雛形實測（`Demo App v1.1.1`，對應簡報 P22）
+![Single-Clip Recognition Prototype](docs/demo_screenshots_v1_1_1/03_live_case02_fusion.png)
+
+- **功能範圍**：支援預切驗證片播放、離線封存預測（`Offline Demo`）與單片雙模型 FP32 即時推論（`Live Inference`）、三分支切換（`Fusion 50:50` / `Swin3D-T` / `R(2+1)D-18`）與匿名編號真值揭曉；嚴格限定 1,547 支 validation 白名單，不接觸測試集。
+- **推論耗時**：於 RTX 5070 Ti 逐支實測 16 支（八類各二）平均 **`0.45 s/clip`**（不含首次載入雙模型權重）；上圖 `Case 02 / CLIP-0340` 單次實測 `0.379 s`（首次載入 `1.97 s`），兩單模皆誤判但融合以 `mp1 32.4%` 成功救回（四類進球合計 `64.0%`）。
+- **資料授權聲明**：為尊重 Basketball-51 原始影片授權，本公開倉不含任何 `.mp4` 影片、權重檔或內嵌影片之單檔離線展示檔；批次片庫篩選與教練計時實驗保留至專題（二）。
+
 ---
 
 ## 參考文獻與資料來源（References）
@@ -97,5 +104,9 @@ python -m src.swin3d_plus_r2plus1d.evaluate \
 
 ## 團隊資訊
 - **系所**：淡江大學人工智慧學系
-- **組員**：蔡勻凱、胡彥緯、謝文傑、羅錦陽
-- **指導教授**：陳子家
+- **指導教授**：陳子家（Prof. Tzu-Chia Chen）
+- **組員與口試分工（依報告棒次）**：
+  - **第 1 棒｜謝文傑（Wen-Chieh Hsieh）**：資料治理與 ACA 基準（P1–P6）
+  - **第 2 棒｜蔡勻凱（Yun-Kai Tsai）**：Swin3D-T 消融實驗與系統整合統籌（P7–P12）
+  - **第 3 棒｜羅錦陽（Chin-Yang Lo）**：3D CNN、模型融合與機率校準評估（P13–P18）
+  - **第 4 棒｜胡彥緯（Yen-Wei Hu）**：物件定位稽核與單片系統雛形展示（P19–P27）

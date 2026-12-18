@@ -18,7 +18,11 @@ data/
 outputs/
 *.jsonl
 
-# OS / IDE
+# OS / IDE / Office lock files
 .DS_Store
 .vscode/
 .idea/
+.~lock.*#
+
+# Local-only single-file portable HTML (embeds Basketball-51 MP4 clips) & local scratch drafts
+docs/portable_demo_v1/Basketball_Demo_Offline_v1_0.html
